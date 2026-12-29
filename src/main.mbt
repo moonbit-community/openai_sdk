@@ -29,7 +29,7 @@ pub async fn check_network_status() -> Unit {
 // ==================== 程序入口 ====================
 
 ///|
-async fn main {
+fn main {
   main_from_args()
 }
 // ==================== Case 1: 基础对话 ====================

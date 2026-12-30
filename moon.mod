@@ -2,10 +2,6 @@ name = "0Ayachi0/openai_sdk"
 
 version = "0.1.0"
 
-import {
-  "moonbitlang/async@0.22.5",
-}
-
 readme = "README.md"
 
 repository = ""

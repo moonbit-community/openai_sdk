@@ -1,4 +1,4 @@
-// 真实网络实现 - 使用官方 moonbitlang/async 库
+// 真实网络实现 - 使用官方 moonbitlang/core/async 库
 // 将真实HTTP请求代理到统一实现
 
 // 将 Array[String] 形式的 header（"Key: Value"）转换为 Map[String, String]
@@ -35,7 +35,7 @@ fn headers_array_to_map(
 
 // headers_map_to_array 在 utils.mbt 中提供
 
-// 真实的HTTP请求执行函数（基于 moonbitlang/async/http）
+// 真实的HTTP请求执行函数（基于 moonbitlang/core/async/http）
 
 ///|
 pub async fn perform_real_http_request(
@@ -52,7 +52,7 @@ pub async fn perform_real_http_request(
   let timeout_ms = if timeout <= 0 { 30000 } else { timeout * 1000 }
   let maybe_result = @async.with_timeout_opt(timeout_ms, () => {
     if http_method == "POST" {
-      let (resp, resp_body) = @http.post(url, body, headers=header_map)
+      let (resp, resp_body) = @http.post_text(url, body, headers=header_map)
       let text = resp_body.text()
       let out_headers = response_headers_to_array(resp.headers)
       Ok((resp.code, out_headers, text))
@@ -62,7 +62,7 @@ pub async fn perform_real_http_request(
       let out_headers = response_headers_to_array(resp.headers)
       Ok((resp.code, out_headers, text))
     } else if http_method == "PUT" {
-      let (resp, resp_body) = @http.put(url, body, headers=header_map)
+      let (resp, resp_body) = @http.put_text(url, body, headers=header_map)
       let text = resp_body.text()
       let out_headers = response_headers_to_array(resp.headers)
       Ok((resp.code, out_headers, text))
